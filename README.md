@@ -1,2 +1,9 @@
 # -project-Employee-Salary-Prediction
-The Employee Salary Prediction system is a machine learning-based application designed to estimate an employee’s salary based on multiple features such as years of experience, education level, job role, and location.
+The Engineering Salary Predictor is a simple, interactive web-based application built using HTML, Tailwind CSS, and JavaScript. It helps engineering students and professionals estimate their expected annual salary based on their qualification, specialization, and years of work experience.
+
+
+
+
+
+
+
