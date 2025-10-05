@@ -1,0 +1,495 @@
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Engineering Salary Predictor
+  </title>
+  <script src="https://cdn.tailwindcss.com">
+  </script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"/>
+  <style>
+   body {
+      font-family: 'Roboto', sans-serif;
+    }
+  </style>
+ </head>
+ <body class="bg-gradient-to-br from-indigo-100 via-purple-100 to-pink-100 min-h-screen flex flex-col">
+  <header class="bg-gradient-to-r from-indigo-700 via-purple-700 to-pink-700 text-white p-6 shadow-lg">
+   <div class="max-w-5xl mx-auto flex items-center space-x-4">
+    <img alt="Logo with letter E in white on indigo background" class="w-12 h-12 rounded-full border-2 border-white shadow-lg" height="48" src="https://storage.googleapis.com/a1aa/image/b3738adf-e89e-4a7a-13e8-cfd9d1cbfefe.jpg" width="48"/>
+    <h1 class="text-3xl font-extrabold tracking-wide drop-shadow-md">
+     Engineering Salary Predictor
+    </h1>
+   </div>
+  </header>
+  <main class="flex-grow max-w-5xl mx-auto p-8 w-full">
+   <form aria-label="Engineering Salary Prediction Form" autocomplete="off" class="bg-white bg-opacity-90 rounded-3xl shadow-2xl p-8 space-y-8 border-4 border-indigo-300" id="salaryForm">
+    <div>
+     <label class="block text-indigo-900 font-bold mb-3 text-lg" for="engineeringCourse">
+      Engineering Course &amp; Sub-course
+     </label>
+     <select class="w-full border-2 border-indigo-300 rounded-xl p-4 text-indigo-900 font-semibold text-lg focus:outline-none focus:ring-4 focus:ring-indigo-400 transition" id="engineeringCourse" name="engineeringCourse" required="">
+      <option disabled="" selected="" value="">
+       Select your course and specialization
+      </option>
+      <optgroup label="Computer Engineering">
+       <option value="computer_general">
+        General Computer Engineering
+       </option>
+       <option value="computer_ai">
+        Artificial Intelligence &amp; Machine Learning
+       </option>
+       <option value="computer_cybersecurity">
+        Cybersecurity
+       </option>
+       <option value="computer_data_science">
+        Data Science
+       </option>
+       <option value="computer_networks">
+        Computer Networks
+       </option>
+       <option value="computer_software">
+        Software Engineering
+       </option>
+      </optgroup>
+      <optgroup label="Mechanical Engineering">
+       <option value="mechanical_general">
+        General Mechanical Engineering
+       </option>
+       <option value="mechanical_automobile">
+        Automobile Engineering
+       </option>
+       <option value="mechanical_aerospace">
+        Aerospace Engineering
+       </option>
+       <option value="mechanical_thermal">
+        Thermal Engineering
+       </option>
+       <option value="mechanical_manufacturing">
+        Manufacturing Engineering
+       </option>
+      </optgroup>
+      <optgroup label="Electrical Engineering">
+       <option value="electrical_general">
+        General Electrical Engineering
+       </option>
+       <option value="electrical_power">
+        Power Systems
+       </option>
+       <option value="electrical_control">
+        Control Systems
+       </option>
+       <option value="electrical_renewable">
+        Renewable Energy
+       </option>
+       <option value="electrical_electronics">
+        Electronics Engineering
+       </option>
+      </optgroup>
+      <optgroup label="Civil Engineering">
+       <option value="civil_general">
+        General Civil Engineering
+       </option>
+       <option value="civil_structural">
+        Structural Engineering
+       </option>
+       <option value="civil_geotechnical">
+        Geotechnical Engineering
+       </option>
+       <option value="civil_transportation">
+        Transportation Engineering
+       </option>
+       <option value="civil_environmental">
+        Environmental Engineering
+       </option>
+      </optgroup>
+      <optgroup label="Chemical Engineering">
+       <option value="chemical_general">
+        General Chemical Engineering
+       </option>
+       <option value="chemical_process">
+        Process Engineering
+       </option>
+       <option value="chemical_petroleum">
+        Petroleum Engineering
+       </option>
+       <option value="chemical_biochemical">
+        Biochemical Engineering
+       </option>
+      </optgroup>
+      <optgroup label="Electronics &amp; Communication Engineering">
+       <option value="electronics_general">
+        General Electronics &amp; Communication
+       </option>
+       <option value="electronics_embedded">
+        Embedded Systems
+       </option>
+       <option value="electronics_telecom">
+        Telecommunications
+       </option>
+       <option value="electronics_signal">
+        Signal Processing
+       </option>
+      </optgroup>
+      <optgroup label="Biomedical Engineering">
+       <option value="biomedical_general">
+        General Biomedical Engineering
+       </option>
+       <option value="biomedical_biomechanics">
+        Biomechanics
+       </option>
+       <option value="biomedical_medical_devices">
+        Medical Devices
+       </option>
+      </optgroup>
+      <optgroup label="Environmental Engineering">
+       <option value="environmental_general">
+        General Environmental Engineering
+       </option>
+       <option value="environmental_water">
+        Water Resources Engineering
+       </option>
+       <option value="environmental_waste">
+        Waste Management
+       </option>
+      </optgroup>
+      <optgroup label="Industrial Engineering">
+       <option value="industrial_general">
+        General Industrial Engineering
+       </option>
+       <option value="industrial_operations">
+        Operations Research
+       </option>
+       <option value="industrial_quality">
+        Quality Engineering
+       </option>
+      </optgroup>
+      <optgroup label="Nuclear Engineering">
+       <option value="nuclear_general">
+        General Nuclear Engineering
+       </option>
+       <option value="nuclear_reactor">
+        Reactor Engineering
+       </option>
+      </optgroup>
+      <optgroup label="Textile Engineering">
+       <option value="textile_general">
+        General Textile Engineering
+       </option>
+       <option value="textile_fiber">
+        Fiber Science
+       </option>
+       <option value="textile_production">
+        Textile Production
+       </option>
+      </optgroup>
+     </select>
+    </div>
+    <div>
+     <label class="block text-indigo-900 font-bold mb-3 text-lg" for="experience">
+      Years of Working Experience
+     </label>
+     <input aria-describedby="experienceHelp" aria-label="Years of working experience" class="w-full border-2 border-indigo-300 rounded-xl p-4 text-indigo-900 font-semibold text-lg focus:outline-none focus:ring-4 focus:ring-indigo-400 transition" id="experience" max="50" min="0" name="experience" placeholder="e.g. 3.5" required="" step="0.1" type="number"/>
+     <p class="text-indigo-700 mt-1 text-sm" id="experienceHelp">
+      Enter your total years of professional experience (0 to 50)
+     </p>
+    </div>
+    <div>
+     <label class="block text-indigo-900 font-bold mb-3 text-lg" for="qualification">
+      Highest Qualification
+     </label>
+     <select aria-label="Highest qualification" class="w-full border-2 border-indigo-300 rounded-xl p-4 text-indigo-900 font-semibold text-lg focus:outline-none focus:ring-4 focus:ring-indigo-400 transition" id="qualification" name="qualification" required="">
+      <option disabled="" selected="" value="">
+       Select your qualification
+      </option>
+      <option value="diploma">
+       Diploma
+      </option>
+      <option value="btech">
+       B.Tech / B.E.
+      </option>
+      <option value="mtech">
+       M.Tech / M.E.
+      </option>
+      <option value="phd">
+       Ph.D.
+      </option>
+     </select>
+    </div>
+    <button aria-label="Predict Salary" class="w-full bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-700 hover:via-purple-700 hover:to-pink-700 text-white font-extrabold py-4 rounded-3xl transition-all duration-300 flex justify-center items-center space-x-3 shadow-lg shadow-indigo-400/50" type="submit">
+     <i class="fas fa-calculator fa-lg">
+     </i>
+     <span class="text-xl">
+      Predict Salary
+     </span>
+    </button>
+   </form>
+   <section aria-live="polite" class="mt-10 bg-white bg-opacity-90 rounded-3xl shadow-2xl p-8 border-4 border-purple-300 hidden" id="resultSection">
+    <h2 class="text-3xl font-extrabold text-purple-700 mb-6 tracking-wide drop-shadow-md">
+     Predicted Salary
+    </h2>
+    <p class="text-indigo-900 text-xl font-semibold leading-relaxed" id="salaryOutput">
+    </p>
+    <img alt="Graph showing predicted salary growth over years of experience for various engineering courses with colorful lines and data points" class="mt-8 rounded-2xl w-full object-cover shadow-lg" height="250" src="https://storage.googleapis.com/a1aa/image/e9936662-4557-401a-6b9a-9893a9aed536.jpg" width="600"/>
+   </section>
+  </main>
+  <footer class="bg-gradient-to-r from-indigo-700 via-purple-700 to-pink-700 text-white p-5 text-center text-sm font-semibold tracking-wide select-none">
+   © 2024 Engineering Salary Predictor. All rights reserved.
+  </footer>
+  <script>
+   const form = document.getElementById('salaryForm');
+    const resultSection = document.getElementById('resultSection');
+    const salaryOutput = document.getElementById('salaryOutput');
+
+    // Base average salaries in INR per annum for freshers by course and qualification
+    // Extended to sub-courses with slight variations (+/- 10%) for demonstration
+    const baseSalaries = {
+      diploma: {
+        computer_general: 180000,
+        computer_ai: 198000,
+        computer_cybersecurity: 189000,
+        computer_data_science: 195000,
+        computer_networks: 183000,
+        computer_software: 190000,
+        mechanical_general: 150000,
+        mechanical_automobile: 157000,
+        mechanical_aerospace: 165000,
+        mechanical_thermal: 152000,
+        mechanical_manufacturing: 155000,
+        electrical_general: 160000,
+        electrical_power: 168000,
+        electrical_control: 165000,
+        electrical_renewable: 170000,
+        electrical_electronics: 162000,
+        civil_general: 140000,
+        civil_structural: 147000,
+        civil_geotechnical: 145000,
+        civil_transportation: 143000,
+        civil_environmental: 142000,
+        chemical_general: 155000,
+        chemical_process: 160000,
+        chemical_petroleum: 170000,
+        chemical_biochemical: 158000,
+        electronics_general: 165000,
+        electronics_embedded: 172000,
+        electronics_telecom: 168000,
+        electronics_signal: 170000,
+        biomedical_general: 160000,
+        biomedical_biomechanics: 165000,
+        biomedical_medical_devices: 168000,
+        environmental_general: 145000,
+        environmental_water: 148000,
+        environmental_waste: 146000,
+        industrial_general: 150000,
+        industrial_operations: 155000,
+        industrial_quality: 153000,
+        nuclear_general: 180000,
+        nuclear_reactor: 185000,
+        textile_general: 140000,
+        textile_fiber: 143000,
+        textile_production: 145000,
+      },
+      btech: {
+        computer_general: 350000,
+        computer_ai: 385000,
+        computer_cybersecurity: 370000,
+        computer_data_science: 380000,
+        computer_networks: 360000,
+        computer_software: 390000,
+        mechanical_general: 300000,
+        mechanical_automobile: 315000,
+        mechanical_aerospace: 330000,
+        mechanical_thermal: 305000,
+        mechanical_manufacturing: 310000,
+        electrical_general: 320000,
+        electrical_power: 335000,
+        electrical_control: 330000,
+        electrical_renewable: 340000,
+        electrical_electronics: 325000,
+        civil_general: 280000,
+        civil_structural: 295000,
+        civil_geotechnical: 290000,
+        civil_transportation: 285000,
+        civil_environmental: 283000,
+        chemical_general: 310000,
+        chemical_process: 320000,
+        chemical_petroleum: 350000,
+        chemical_biochemical: 315000,
+        electronics_general: 330000,
+        electronics_embedded: 345000,
+        electronics_telecom: 340000,
+        electronics_signal: 345000,
+        biomedical_general: 320000,
+        biomedical_biomechanics: 330000,
+        biomedical_medical_devices: 335000,
+        environmental_general: 290000,
+        environmental_water: 295000,
+        environmental_waste: 292000,
+        industrial_general: 300000,
+        industrial_operations: 310000,
+        industrial_quality: 305000,
+        nuclear_general: 340000,
+        nuclear_reactor: 350000,
+        textile_general: 280000,
+        textile_fiber: 285000,
+        textile_production: 290000,
+      },
+      mtech: {
+        computer_general: 500000,
+        computer_ai: 550000,
+        computer_cybersecurity: 530000,
+        computer_data_science: 545000,
+        computer_networks: 520000,
+        computer_software: 560000,
+        mechanical_general: 450000,
+        mechanical_automobile: 470000,
+        mechanical_aerospace: 490000,
+        mechanical_thermal: 455000,
+        mechanical_manufacturing: 460000,
+        electrical_general: 470000,
+        electrical_power: 490000,
+        electrical_control: 485000,
+        electrical_renewable: 495000,
+        electrical_electronics: 480000,
+        civil_general: 430000,
+        civil_structural: 445000,
+        civil_geotechnical: 440000,
+        civil_transportation: 435000,
+        civil_environmental: 433000,
+        chemical_general: 460000,
+        chemical_process: 475000,
+        chemical_petroleum: 500000,
+        chemical_biochemical: 465000,
+        electronics_general: 480000,
+        electronics_embedded: 495000,
+        electronics_telecom: 490000,
+        electronics_signal: 495000,
+        biomedical_general: 470000,
+        biomedical_biomechanics: 480000,
+        biomedical_medical_devices: 485000,
+        environmental_general: 440000,
+        environmental_water: 445000,
+        environmental_waste: 442000,
+        industrial_general: 450000,
+        industrial_operations: 465000,
+        industrial_quality: 460000,
+        nuclear_general: 490000,
+        nuclear_reactor: 500000,
+        textile_general: 430000,
+        textile_fiber: 435000,
+        textile_production: 440000,
+      },
+      phd: {
+        computer_general: 700000,
+        computer_ai: 770000,
+        computer_cybersecurity: 740000,
+        computer_data_science: 760000,
+        computer_networks: 720000,
+        computer_software: 780000,
+        mechanical_general: 650000,
+        mechanical_automobile: 680000,
+        mechanical_aerospace: 700000,
+        mechanical_thermal: 655000,
+        mechanical_manufacturing: 660000,
+        electrical_general: 670000,
+        electrical_power: 690000,
+        electrical_control: 685000,
+        electrical_renewable: 695000,
+        electrical_electronics: 680000,
+        civil_general: 630000,
+        civil_structural: 645000,
+        civil_geotechnical: 640000,
+        civil_transportation: 635000,
+        civil_environmental: 633000,
+        chemical_general: 660000,
+        chemical_process: 675000,
+        chemical_petroleum: 700000,
+        chemical_biochemical: 665000,
+        electronics_general: 680000,
+        electronics_embedded: 695000,
+        electronics_telecom: 690000,
+        electronics_signal: 695000,
+        biomedical_general: 670000,
+        biomedical_biomechanics: 680000,
+        biomedical_medical_devices: 685000,
+        environmental_general: 640000,
+        environmental_water: 645000,
+        environmental_waste: 642000,
+        industrial_general: 650000,
+        industrial_operations: 665000,
+        industrial_quality: 660000,
+        nuclear_general: 690000,
+        nuclear_reactor: 700000,
+        textile_general: 630000,
+        textile_fiber: 635000,
+        textile_production: 640000,
+      },
+    };
+
+    // Experience multiplier curve (approximate)
+    // Salary grows faster in first 5 years, then stabilizes
+    function experienceMultiplier(years) {
+      if (years <= 0) return 1;
+      if (years <= 5) return 1 + 0.15 * years; // 15% increase per year for first 5 years
+      if (years <= 10) return 1.75 + 0.05 * (years - 5); // 5% per year next 5 years
+      if (years <= 20) return 2 + 0.03 * (years - 10); // 3% per year next 10 years
+      return 2.3; // cap multiplier after 20 years
+    }
+
+    // Format number to Indian currency format (INR)
+    function formatINR(amount) {
+      return amount.toLocaleString('en-IN', {
+        style: 'currency',
+        currency: 'INR',
+        maximumFractionDigits: 0,
+      });
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const course = form.engineeringCourse.value;
+      const experience = parseFloat(form.experience.value);
+      const qualification = form.qualification.value;
+
+      if (
+        !course ||
+        isNaN(experience) ||
+        experience < 0 ||
+        experience > 50 ||
+        !qualification
+      ) {
+        alert('Please fill all fields correctly.');
+        return;
+      }
+
+      // Get base salary for selected course and qualification
+      const baseSalary =
+        baseSalaries[qualification][course] || baseSalaries['btech']['computer_general'];
+
+      // Calculate multiplier based on experience
+      const multiplier = experienceMultiplier(experience);
+
+      // Calculate predicted salary
+      const predictedSalary = Math.round(baseSalary * multiplier);
+
+      // Get course text for display
+      const courseText = form.engineeringCourse.options[form.engineeringCourse.selectedIndex].text;
+
+      // Capitalize qualification display
+      const qualificationText = qualification === 'btech' ? 'B.Tech / B.E.' :
+                                qualification === 'mtech' ? 'M.Tech / M.E.' :
+                                qualification === 'phd' ? 'Ph.D.' : 'Diploma';
+
+      salaryOutput.textContent = `For a ${qualificationText} in ${courseText} with ${experience} years of experience, the estimated annual salary is ${formatINR(
+        predictedSalary
+      )}.`;
+
+      resultSection.classList.remove('hidden');
+      resultSection.scrollIntoView({ behavior: 'smooth' });
+    });
+  </script>
+ </body>
+</html>
